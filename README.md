@@ -4,10 +4,6 @@ A route planner for Stockholm's metro (Tunnelbana) that runs entirely on the **D
 
 Written in C, with no operating system and no standard library to lean on.
 
-<!-- TODO: add a photo or GIF of the board showing a route, e.g.
-![Route planner running on the DTEK-V](docs/demo.gif)
--->
-
 ## Features
 
 - **All 7 Tunnelbana lines:** 10, 11, 13, 14, 17, 18 and 19
@@ -19,10 +15,9 @@ Written in C, with no operating system and no standard library to lean on.
 ## How it works
 
 ### Data
-Timetable data comes from SL's GTFS feed via [Trafiklab](https://www.trafiklab.se/). <!-- TODO: describe preprocessing — e.g. "A preprocessing step filters the feed to the Tunnelbana lines and converts it into compact C arrays compiled into the program." -->
+Timetable data comes from SL's GTFS feed via [Trafiklab](https://www.trafiklab.se/). 
 
 ### Routing
-<!-- TODO: adjust to match your implementation -->
 The network is a graph of stations. In normal Dijkstra every edge has a fixed cost. Here, the cost of an edge depends on the time you arrive at its start: you have to wait for the next departure, then ride to the next station. Dijkstra still finds the earliest arrival, because waiting longer can never make you arrive earlier.
 
 Each search:
@@ -34,26 +29,9 @@ Each search:
 ### User interface
 Each screen was designed at 320×240 and converted to sprites with KTH's `dtekv-sprite-packer` tool. Input screens use these sprites with a highlight drawn over the selected option. The route-result screen is drawn at runtime, since its content depends on the route.
 
-## Performance
-
-<!-- TODO: fill in with your measurements -->
-| Metric | Value |
-|---|---|
-| Stations in graph | TODO |
-| Connections / departures stored | TODO |
-| Typical route computation time | TODO |
-| Worst-case route computation time | TODO |
-| Memory used by timetable data | TODO |
-
 ## Building and running
 
 This project requires the DTEK-V board and the toolchain and board support files from KTH's course, which are **not included** in this repository.
-
-
-
-## Project structure
-
-
 
 ## Known limitations and next steps
 
@@ -63,9 +41,9 @@ This project requires the DTEK-V board and the toolchain and board support files
 
 ## Acknowledgements
 
-- Timetable data: SL via [Trafiklab](https://www.trafiklab.se/) <!-- TODO: check the data licence and credit it as required -->
+- Timetable data: SL via [Trafiklab](https://www.trafiklab.se/) 
 - DTEK-V board, toolchain and `dtekv-sprite-packer`: KTH Royal Institute of Technology
 
 ## Author
 
-[Your name] — Computer Engineering student, KTH
+Akanksh Mahapatra — Computer Engineering student, KTH
